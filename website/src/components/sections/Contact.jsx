@@ -72,17 +72,37 @@ export const Contact = () => {
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 p-4 glass rounded-xl"
-                style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Shop+47+48+49+50+jay+tower+Ahilyabai+Holkar+Chowk+karnapara+Road+Chhatrapati+Sambhaji+Nagar+Aurangabad+431005"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-4 glass rounded-xl hover:border-accent-gold transition-all duration-300 group"
+                style={{ border: '1px solid rgba(255,255,255,0.1)' }}
+              >
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
                   style={{ background: 'rgba(0,255,255,0.2)' }}>
                   📍
                 </div>
                 <div>
                   <p className="text-text-muted text-xs">Location</p>
-                  <p className="text-white font-semibold">Maharashtra, India</p>
+                  <p className="text-white font-semibold group-hover:text-accent-gold transition-colors">Jay Tower, Aurangabad</p>
                 </div>
-              </div>
+              </a>
+
+              <a
+                href="mailto:rajartz58@gmail.com"
+                className="flex items-center gap-4 p-4 glass rounded-xl hover:border-accent-gold transition-all duration-300 group"
+                style={{ border: '1px solid rgba(255,255,255,0.1)' }}
+              >
+                <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
+                  style={{ background: 'rgba(212,175,55,0.2)' }}>
+                  ✉️
+                </div>
+                <div>
+                  <p className="text-text-muted text-xs">Email</p>
+                  <p className="text-white font-semibold group-hover:text-accent-gold transition-colors">rajartz58@gmail.com</p>
+                </div>
+              </a>
             </div>
 
             <div className="mt-8">
@@ -127,7 +147,7 @@ export const Contact = () => {
                 required
                 value={form.name}
                 onChange={handleChange}
-                placeholder="John Doe"
+                placeholder="Aman Patel"
                 className="w-full px-4 py-3 rounded-xl text-white placeholder-text-muted outline-none transition-all duration-300"
                 style={{
                   background: 'rgba(255,255,255,0.05)',

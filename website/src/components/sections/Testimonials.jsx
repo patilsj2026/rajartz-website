@@ -3,32 +3,39 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const TESTIMONIALS = [
   {
-    name: 'Rahul Sharma',
+    name: 'Sagar Jain',
     business: 'Car Enthusiast',
     rating: 5,
     text: 'Absolutely stunning wrap on my BMW! The quality of work and attention to detail is unmatched. RAJ ARTZ truly delivers excellence.',
     category: 'Vehicle Wrap',
   },
   {
-    name: 'Priya Mehta',
+    name: 'Kapil Kabra',
     business: 'Boutique Owner',
     rating: 5,
     text: 'Our LED signboard looks amazing! Customers always compliment it. The team was professional and delivered exactly what we envisioned.',
     category: 'LED Signboard',
   },
   {
-    name: 'Anil Kumar',
+    name: 'Umakant Malpur',
     business: 'Homeowner',
     rating: 5,
     text: 'The wood carving for our home entrance is a masterpiece. Everyone who visits asks about it. Highly recommend RAJ ARTZ!',
     category: 'Wood Carving',
   },
   {
-    name: 'Sneha Patil',
+    name: 'Abhishek tapadiya',
     business: 'Interior Designer',
     rating: 5,
     text: 'Used their jali cutting service for a client project. The precision and finish quality exceeded expectations. Will definitely use again.',
     category: 'Jali Cutting',
+  },
+  {
+    name: 'Sunil Borade',
+    business: 'Interior Designer',
+    rating: 5,
+    text: 'Car Wrap for my BMW was exceptional. The team at RAJ ARTZ paid great attention to detail and delivered a flawless finish.',
+    category: 'Vehicle Wrap',
   },
 ];
 

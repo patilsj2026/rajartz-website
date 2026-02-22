@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
+import { PerspectiveCamera } from '@react-three/drei';
 import { Particles } from './effects/Particles';
 import { Lighting } from './effects/Lighting';
 
@@ -10,19 +10,17 @@ export const HeroScene = () => {
       <Canvas
         dpr={[1, 2]}
         performance={{ min: 0.5 }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+        }}
       >
-        <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={75} />
+        <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={60} />
         <Suspense fallback={null}>
           <Lighting />
-          <Particles count={2000} />
-          <OrbitControls
-            enableZoom={false}
-            enablePan={false}
-            autoRotate
-            autoRotateSpeed={0.5}
-            maxPolarAngle={Math.PI / 2}
-            minPolarAngle={Math.PI / 2}
-          />
+          <Particles count={3000} />
+          <fog attach="fog" args={['#000000', 5, 20]} />
         </Suspense>
       </Canvas>
     </div>

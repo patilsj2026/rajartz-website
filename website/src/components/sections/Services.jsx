@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Car, Lightbulb, Hammer, Grid3x3, Droplets } from 'lucide-react';
 
 const services = [
   {
     id: 'vehicle-wrap',
     title: 'Vehicle Wrapping',
-    icon: '🚗',
+    icon: Car,
     description: 'Transform your vehicle with premium wraps — matte, gloss, chrome finishes.',
     color: '#d4af37',
     image: '/images/bmw car wrap.png',
@@ -13,7 +14,7 @@ const services = [
   {
     id: 'led-boards',
     title: 'LED Signboards',
-    icon: '💡',
+    icon: Lightbulb,
     description: 'Eye-catching illuminated signs with custom designs and neon effects.',
     color: '#00ffff',
     image: '/images/led board roopam.png',
@@ -21,7 +22,7 @@ const services = [
   {
     id: 'wood-carving',
     title: 'Wood Carving',
-    icon: '🪵',
+    icon: Hammer,
     description: 'Intricate 3D carvings with precision CNC and handcrafted details.',
     color: '#cd853f',
     image: '/images/3d wood carving.jpeg',
@@ -29,7 +30,7 @@ const services = [
   {
     id: 'jali-cutting',
     title: 'Jali Cutting',
-    icon: '⚡',
+    icon: Grid3x3,
     description: 'Laser-cut decorative patterns for walls, partitions, and facades.',
     color: '#ff6b6b',
     image: '/images/jali cutting.jpeg',
@@ -37,7 +38,7 @@ const services = [
   {
     id: 'hydro-dipping',
     title: 'Hydro Dipping',
-    icon: '💧',
+    icon: Droplets,
     description: 'Water transfer printing for unique patterns on any surface.',
     color: '#4ecdc4',
     image: '/images/hydrodip.jpg',
@@ -85,12 +86,17 @@ const ServiceCard = ({ service, index }) => {
         }}
       >
         <div className="flex items-center gap-3 mb-3">
-          <motion.span
-            className="text-3xl"
-            whileHover={{ scale: 1.3, rotate: 10 }}
+          <motion.div
+            className="p-2 rounded-lg"
+            style={{ backgroundColor: `${service.color}20` }}
+            whileHover={{ scale: 1.2, rotate: 10 }}
           >
-            {service.icon}
-          </motion.span>
+            <service.icon 
+              size={28} 
+              style={{ color: service.color }}
+              strokeWidth={2}
+            />
+          </motion.div>
           <h3 className="text-xl font-bold text-white">{service.title}</h3>
         </div>
         <p className="text-text-muted text-sm mb-4">{service.description}</p>

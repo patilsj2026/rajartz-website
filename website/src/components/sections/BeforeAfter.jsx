@@ -3,21 +3,15 @@ import { motion } from 'framer-motion';
 
 const PAIRS = [
   {
-    before: '/images/extra assets.jfif',
-    after: '/images/bmw car wrap.png',
-    title: 'BMW Transformation',
+    before: '/images/before_image_comet.png',
+    after: '/images/after_image_comet.png',
+    title: 'Car Wrap',
     category: 'Vehicle Wrap',
   },
   {
-    before: '/images/extra assets1.jfif',
-    after: '/images/nexon car wrap.png',
-    title: 'Nexon Makeover',
-    category: 'Vehicle Wrap',
-  },
-  {
-    before: '/images/before after car wrap.png',
-    after: '/images/bmw car wrap 2.png',
-    title: 'Full Wrap Transformation',
+    before: '/images/nexon_before.png',
+    after: '/images/nexon_after.png',
+    title: 'Nexon Wrap',
     category: 'Vehicle Wrap',
   },
 ];
@@ -105,7 +99,7 @@ export const BeforeAfter = () => {
         <p className="text-text-muted text-lg">Drag the slider to see the magic</p>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {PAIRS.map((pair, i) => (
           <motion.div
             key={i}
