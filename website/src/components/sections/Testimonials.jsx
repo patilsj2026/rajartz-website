@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Skeleton } from '../ui/Skeleton';
 
 const TESTIMONIALS = [
   {
@@ -49,13 +50,36 @@ const Stars = ({ count }) => (
 
 export const Testimonials = () => {
   const [active, setActive] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setActive(prev => (prev + 1) % TESTIMONIALS.length);
     }, 5000);
-    return () => clearInterval(interval);
+    // Simulate loading for 1s
+    const timeout = setTimeout(() => setLoading(false), 1000);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
   }, []);
+
+  if (loading) {
+    return (
+      <section id="testimonials" className="py-24 px-6 lg:px-8" style={{ background: 'rgba(26,26,26,0.3)' }}>
+        <div className="max-w-4xl mx-auto">
+          <Skeleton className="h-10 w-2/3 mx-auto mb-6" />
+          <Skeleton className="h-6 w-1/2 mx-auto mb-8" />
+          <Skeleton className="h-32 w-full rounded-2xl mb-8" />
+          <div className="flex justify-center gap-3 mt-8">
+            {[...Array(TESTIMONIALS.length)].map((_, i) => (
+              <Skeleton key={i} className="w-3 h-3 rounded-full" />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="testimonials" className="py-24 px-6 lg:px-8" style={{ background: 'rgba(26,26,26,0.3)' }}>

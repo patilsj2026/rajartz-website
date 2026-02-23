@@ -101,7 +101,7 @@ const ServiceCard = ({ service, index }) => {
         </div>
         <p className="text-text-muted text-sm mb-4">{service.description}</p>
         <a
-          href="https://wa.me/918928777727"
+          href={`https://wa.me/918928777727?text=Hi%20RAJ%20ARTZ%2C%20I%20am%20interested%20in%20your%20${encodeURIComponent(service.title)}%20service.%20Please%20provide%20details%20and%20pricing.`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-200"
