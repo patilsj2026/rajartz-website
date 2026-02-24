@@ -1,90 +1,106 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
 const PAIRS = [
   {
-    before: '/images/before_image_comet.png',
-    after: '/images/after_image_comet.png',
+    before: '/images/before_image_comet.webp',
+    after: '/images/after_image_comet.webp',
     title: 'Car Wrap',
     category: 'Vehicle Wrap',
   },
   {
-    before: '/images/nexon_before.png',
-    after: '/images/nexon_after.png',
+    before: '/images/nexon_before.webp',
+    after: '/images/nexon_after.webp',
     title: 'Nexon Wrap',
     category: 'Vehicle Wrap',
   },
 ];
 
-const Slider = ({ pair }) => {
-  const [position, setPosition] = useState(50);
-  const containerRef = useRef(null);
-  const isDragging = useRef(false);
-
-  const updatePosition = useCallback((clientX) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    setPosition((x / rect.width) * 100);
-  }, []);
-
-  const onMouseMove = useCallback((e) => {
-    if (isDragging.current) updatePosition(e.clientX);
-  }, [updatePosition]);
-
-  const onTouchMove = useCallback((e) => {
-    if (isDragging.current) updatePosition(e.touches[0].clientX);
-  }, [updatePosition]);
-
-  // Width of the "before" image stretched back to full container so it aligns with the "after" image
-  const beforeImgWidth = position > 0 ? `${(100 / position) * 100}%` : '100%';
-
-  return (
-    <div
-      ref={containerRef}
-      className="relative overflow-hidden rounded-2xl select-none cursor-ew-resize"
-      style={{ height: '350px' }}
-      onMouseMove={onMouseMove}
-      onMouseUp={() => { isDragging.current = false; }}
-      onMouseLeave={() => { isDragging.current = false; }}
-      onTouchMove={onTouchMove}
-      onTouchEnd={() => { isDragging.current = false; }}
-    >
-      {/* After (right) */}
-      <img src={pair.after} alt="After" className="absolute inset-0 w-full h-full object-cover" />
-
-      {/* Before (left - clipped): img stretched back to full width so it aligns with the After image */}
-      <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
+const PairCard = ({ pair, index }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: index * 0.15 }}
+    className="rounded-2xl overflow-hidden"
+    style={{
+      border: '1px solid rgba(212,175,55,0.18)',
+      background: 'rgba(255,255,255,0.02)',
+    }}
+  >
+    {/* Image row */}
+    <div className="grid grid-cols-2 relative">
+      {/* Before */}
+      <div className="relative">
         <img
           src={pair.before}
-          alt="Before"
-          className="absolute inset-0 h-full object-cover"
-          style={{ width: beforeImgWidth }}
+          alt={`${pair.title} before`}
+          className="w-full object-cover"
+          style={{ height: '260px' }}
+          loading="lazy"
+          decoding="async"
         />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%)' }}
+        />
+        <span
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full"
+          style={{
+            background: 'rgba(0,0,0,0.55)',
+            border: '1px solid rgba(255,255,255,0.25)',
+            color: '#e0e0e0',
+          }}
+        >
+          Before
+        </span>
       </div>
 
-      {/* Divider line */}
+      {/* Divider */}
       <div
-        className="absolute top-0 bottom-0 w-0.5 bg-accent-gold"
-        style={{ left: `${position}%` }}
+        className="absolute top-0 bottom-0"
+        style={{
+          left: '50%',
+          width: '2px',
+          background: 'linear-gradient(to bottom, transparent, #d4af37, transparent)',
+          zIndex: 2,
+        }}
       />
 
-      {/* Drag handle */}
-      <div
-        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full glass-gold flex items-center justify-center cursor-ew-resize z-10"
-        style={{ left: `${position}%`, boxShadow: '0 0 20px rgba(212,175,55,0.6)' }}
-        onMouseDown={() => { isDragging.current = true; }}
-        onTouchStart={() => { isDragging.current = true; }}
-      >
-        <span className="text-accent-gold text-sm font-bold">⇔</span>
+      {/* After */}
+      <div className="relative">
+        <img
+          src={pair.after}
+          alt={`${pair.title} after`}
+          className="w-full object-cover"
+          style={{ height: '260px' }}
+          loading="lazy"
+          decoding="async"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%)' }}
+        />
+        <span
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full"
+          style={{
+            background: 'rgba(212,175,55,0.2)',
+            border: '1px solid rgba(212,175,55,0.55)',
+            color: '#d4af37',
+          }}
+        >
+          After
+        </span>
       </div>
-
-      {/* Labels */}
-      <div className="absolute top-4 left-4 px-3 py-1 glass rounded-full text-xs font-bold text-white">BEFORE</div>
-      <div className="absolute top-4 right-4 px-3 py-1 glass rounded-full text-xs font-bold text-accent-gold">AFTER</div>
     </div>
-  );
-};
+
+    {/* Footer */}
+    <div className="py-4 text-center" style={{ borderTop: '1px solid rgba(212,175,55,0.12)' }}>
+      <p className="font-semibold text-white">{pair.title}</p>
+      <span className="text-sm" style={{ color: '#d4af37' }}>{pair.category}</span>
+    </div>
+  </motion.div>
+);
 
 export const BeforeAfter = () => {
   return (
@@ -96,24 +112,12 @@ export const BeforeAfter = () => {
         viewport={{ once: true }}
       >
         <h2 className="text-4xl md:text-5xl font-bold mb-4 gold-text">Transformations</h2>
-        <p className="text-text-muted text-lg">Drag the slider to see the magic</p>
+        <p className="text-text-muted text-lg">See the difference our work makes</p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {PAIRS.map((pair, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.15 }}
-          >
-            <Slider pair={pair} />
-            <div className="mt-4 text-center">
-              <p className="font-semibold text-white">{pair.title}</p>
-              <span className="text-accent-gold text-sm">{pair.category}</span>
-            </div>
-          </motion.div>
+          <PairCard key={i} pair={pair} index={i} />
         ))}
       </div>
     </section>

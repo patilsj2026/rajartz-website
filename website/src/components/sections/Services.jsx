@@ -9,7 +9,7 @@ const services = [
     icon: Car,
     description: 'Transform your vehicle with premium wraps — matte, gloss, chrome finishes.',
     color: '#d4af37',
-    image: '/images/bmw car wrap.png',
+    image: '/images/bmw car wrap.webp',
   },
   {
     id: 'led-boards',
@@ -17,7 +17,7 @@ const services = [
     icon: Lightbulb,
     description: 'Eye-catching illuminated signs with custom designs and neon effects.',
     color: '#00ffff',
-    image: '/images/led board roopam.png',
+    image: '/images/led board roopam.webp',
   },
   {
     id: 'wood-carving',
@@ -25,7 +25,7 @@ const services = [
     icon: Hammer,
     description: 'Intricate 3D carvings with precision CNC and handcrafted details.',
     color: '#cd853f',
-    image: '/images/3d wood carving.jpeg',
+    image: '/images/3d wood carving.webp',
   },
   {
     id: 'jali-cutting',
@@ -33,7 +33,7 @@ const services = [
     icon: Grid3x3,
     description: 'Laser-cut decorative patterns for walls, partitions, and facades.',
     color: '#ff6b6b',
-    image: '/images/jali cutting.jpeg',
+    image: '/images/jali cutting.webp',
   },
   {
     id: 'hydro-dipping',
@@ -41,7 +41,7 @@ const services = [
     icon: Droplets,
     description: 'Water transfer printing for unique patterns on any surface.',
     color: '#4ecdc4',
-    image: '/images/hydrodip.jpg',
+    image: '/images/hydrodip.webp',
   },
   {
     id: 'house-name-plates',
@@ -49,7 +49,7 @@ const services = [
     icon: Home,
     description: 'Custom carved and engraved house name plates with elegant designs.',
     color: '#a78bfa',
-    image: '/images/House name.jpeg',
+    image: '/images/House name.webp',
   },
   {
     id: 'number-plates',
@@ -57,7 +57,7 @@ const services = [
     icon: Hash,
     description: 'Premium custom number plates with precision finishing and durability.',
     color: '#f59e0b',
-    image: '/images/number plate.jpeg',
+    image: '/images/number plate.webp',
   },
   {
     id: 'stainless-steel-plates',
@@ -65,7 +65,7 @@ const services = [
     icon: Layers,
     description: 'High-quality stainless steel plates crafted with precision for any application.',
     color: '#94a3b8',
-    image: '/images/stainless steel plate..tentaive.jpeg',
+    image: '/images/stainless steel plate..tentaive.webp',
   },
 ];
 

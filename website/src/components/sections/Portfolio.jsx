@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const IMAGES = [
-  { src: '/images/bmw car wrap.png', category: 'vehicle', title: 'BMW Car Wrap' },
-  { src: '/images/bmw car wrap 2.png', category: 'vehicle', title: 'Car Wrap Premium' },
-  { src: '/images/nexon_after.png', category: 'vehicle', title: 'Nexon Wrap' },
-  { src: '/images/led board roopam.png', category: 'led', title: 'LED Signboard – Roopam' },
-  { src: '/images/anjani niwas led1.png', category: 'led', title: 'LED Board – Anjani Niwas' },
-  { src: '/images/3d wood carving.jpeg', category: 'wood', title: '3D Wood Carving' },
-  { src: '/images/House name.jpeg', category: 'wood', title: 'House Name Board' },
-  { src: '/images/jali cutting.jpeg', category: 'jali', title: 'Jali Cutting Pattern' },
-  { src: '/images/jali cutting 2.jpeg', category: 'jali', title: 'Jali Cutting Design 2' },
-  { src: '/images/hydrodip.jpg', category: 'hydro', title: 'Hydro Dipping' },
-  { src: '/images/hydrodip2.jpg', category: 'hydro', title: 'Hydro Dipping 2' },
-  { src: '/images/number plate.jpeg', category: 'vehicle', title: 'Custom Number Plate' },
-  { src: '/images/stainless steel plate..tentaive.jpeg', category: 'jali', title: 'Stainless Steel Plate' },
+  { src: '/images/bmw car wrap.webp', category: 'vehicle', title: 'BMW Car Wrap' },
+  { src: '/images/bmw car wrap 2.webp', category: 'vehicle', title: 'Car Wrap Premium' },
+  { src: '/images/nexon_after.webp', category: 'vehicle', title: 'Nexon Wrap' },
+  { src: '/images/led board roopam.webp', category: 'led', title: 'LED Signboard – Roopam' },
+  { src: '/images/anjani niwas led1.webp', category: 'led', title: 'LED Board – Anjani Niwas' },
+  { src: '/images/3d wood carving.webp', category: 'wood', title: '3D Wood Carving' },
+  { src: '/images/House name.webp', category: 'wood', title: 'House Name Board' },
+  { src: '/images/jali cutting.webp', category: 'jali', title: 'Jali Cutting Pattern' },
+  { src: '/images/jali cutting 2.webp', category: 'jali', title: 'Jali Cutting Design 2' },
+  { src: '/images/hydrodip.webp', category: 'hydro', title: 'Hydro Dipping' },
+  { src: '/images/hydrodip2.webp', category: 'hydro', title: 'Hydro Dipping 2' },
+  { src: '/images/number plate.webp', category: 'vehicle', title: 'Custom Number Plate' },
+  { src: '/images/stainless steel plate..tentaive.webp', category: 'jali', title: 'Stainless Steel Plate' },
 ];
 
 const FILTERS = [
@@ -26,144 +26,255 @@ const FILTERS = [
   { key: 'hydro', label: 'Hydro Dipping' },
 ];
 
+/* ─── Main component ─────────────────────────────────────────── */
 export const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState('all');
-  const [lightbox, setLightbox] = useState(null);
-  const [lightboxIdx, setLightboxIdx] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const timerRef = useRef(null);
 
   const filtered = activeFilter === 'all' ? IMAGES : IMAGES.filter(i => i.category === activeFilter);
 
-  const openLightbox = (img, idx) => {
-    setLightbox(img);
-    setLightboxIdx(idx);
+  /* Reset to first slide whenever filter changes */
+  useEffect(() => {
+    setCurrent(0);
+  }, [activeFilter]);
+
+  const go = useCallback(
+    (dir) => {
+      setDirection(dir);
+      setCurrent(c => (c + dir + filtered.length) % filtered.length);
+    },
+    [filtered.length]
+  );
+
+  /* Auto-advance — always running */
+  useEffect(() => {
+    timerRef.current = setInterval(() => go(1), 6000);
+    return () => clearInterval(timerRef.current);
+  }, [go]);
+
+  /* Preload the next 2 images so they're cached before the slide reaches them */
+  useEffect(() => {
+    [1, 2].forEach(offset => {
+      const nextSrc = filtered[(current + offset) % filtered.length]?.src;
+      if (nextSrc) {
+        const img = new Image();
+        img.src = nextSrc;
+      }
+    });
+  }, [current, filtered]);
+
+  const handleFilter = (key) => {
+    setActiveFilter(key);
   };
 
-  const closeLightbox = () => setLightbox(null);
-
-  const prevImg = () => {
-    const prev = (lightboxIdx - 1 + filtered.length) % filtered.length;
-    setLightboxIdx(prev);
-    setLightbox(filtered[prev]);
+  const goTo = (idx) => {
+    setDirection(idx > current ? 1 : -1);
+    setCurrent(idx);
   };
 
-  const nextImg = () => {
-    const next = (lightboxIdx + 1) % filtered.length;
-    setLightboxIdx(next);
-    setLightbox(filtered[next]);
+  const slideVariants = {
+    enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0, scale: 0.94 }),
+    center: { x: 0, opacity: 1, scale: 1, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } },
+    exit: (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0, scale: 0.94, transition: { duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] } }),
   };
+
+  const item = filtered[current] ?? filtered[0];
 
   return (
-    <section id="portfolio" className="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
-      <motion.div
-        className="text-center mb-12"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 gold-text">Our Work</h2>
-        <p className="text-text-muted text-lg">Browse our portfolio of completed projects</p>
-      </motion.div>
+    <section
+      id="portfolio"
+      className="relative py-24 overflow-hidden"
+      style={{ background: 'linear-gradient(180deg, #060606 0%, #0d0b07 60%, #060606 100%)' }}
+    >
+      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
+        {/* ── Heading ── */}
+        <motion.div
+          className="text-center mb-10"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold mb-3 gold-text">Our Work</h2>
+          <p className="text-text-muted text-lg">A showcase of our finest creations</p>
+        </motion.div>
 
-      {/* Filter Buttons */}
-      <div className="flex flex-wrap justify-center gap-3 mb-10">
-        {FILTERS.map(f => (
-          <button
-            key={f.key}
-            onClick={() => setActiveFilter(f.key)}
-            className="px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300"
+        {/* ── Filter pills ── */}
+        <div className="flex flex-wrap justify-center gap-3 mb-10">
+          {FILTERS.map(f => (
+            <motion.button
+              key={f.key}
+              onClick={() => handleFilter(f.key)}
+              whileTap={{ scale: 0.94 }}
+              className="px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300"
+              style={{
+                background: activeFilter === f.key
+                  ? 'linear-gradient(135deg, #d4af37, #f4e5b0)'
+                  : 'rgba(255,255,255,0.05)',
+                color: activeFilter === f.key ? '#0a0a0a' : '#a0a0a0',
+                border: `1px solid ${activeFilter === f.key ? '#d4af37' : 'rgba(255,255,255,0.12)'}`,
+                boxShadow: activeFilter === f.key ? '0 0 16px rgba(212,175,55,0.4)' : 'none',
+              }}
+            >
+              {f.label}
+            </motion.button>
+          ))}
+        </div>
+
+        {/* ── Stage / Slider ── */}
+        <div className="relative flex items-center gap-4">
+
+          {/* Left arrow */}
+          <motion.button
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => go(-1)}
+            aria-label="Previous"
+            className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold z-20 transition-all duration-200"
             style={{
-              background: activeFilter === f.key ? 'linear-gradient(135deg, #d4af37, #f4e5b0)' : 'rgba(255,255,255,0.05)',
-              color: activeFilter === f.key ? '#0a0a0a' : '#a0a0a0',
-              border: `1px solid ${activeFilter === f.key ? '#d4af37' : 'rgba(255,255,255,0.1)'}`,
+              background: 'rgba(212,175,55,0.12)',
+              border: '1px solid rgba(212,175,55,0.35)',
+              color: '#d4af37',
+              boxShadow: '0 0 18px rgba(212,175,55,0.2)',
             }}
           >
-            {f.label}
-          </button>
-        ))}
-      </div>
+            ‹
+          </motion.button>
 
-      {/* Image Grid */}
-      <motion.div layout className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-        <AnimatePresence>
-          {filtered.map((img, idx) => (
-            <motion.div
-              key={img.src}
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3 }}
-              className="relative group overflow-hidden rounded-xl cursor-pointer break-inside-avoid mb-4"
-              onClick={() => openLightbox(img, idx)}
-            >
-              <img
-                src={img.src}
-                alt={img.title}
-                className="w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <p className="text-white font-semibold">{img.title}</p>
-                <span className="text-accent-gold text-xs capitalize">{img.category}</span>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
-            style={{ background: 'rgba(0,0,0,0.95)' }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
+          {/* Slide window */}
+          <div
+            className="relative flex-1 overflow-hidden rounded-2xl"
+            style={{
+              aspectRatio: '16/9',
+              boxShadow: '0 0 60px rgba(212,175,55,0.15), 0 0 120px rgba(0,0,0,0.8)',
+              border: '1px solid rgba(212,175,55,0.18)',
+            }}
           >
+            <AnimatePresence custom={direction} mode="popLayout">
+              <motion.div
+                key={item.src}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="absolute inset-0"
+              >
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+                {/* Gradient overlay */}
+                <div
+                  className="absolute inset-0"
+                  style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)' }}
+                />
+                {/* Title badge */}
+                <motion.div
+                  className="absolute bottom-6 left-6"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.4 }}
+                >
+                  <span
+                    className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2"
+                    style={{
+                      background: 'rgba(212,175,55,0.2)',
+                      border: '1px solid rgba(212,175,55,0.5)',
+                      color: '#d4af37',
+                    }}
+                  >
+                    {item.category}
+                  </span>
+                  <p className="text-white text-xl md:text-2xl font-bold drop-shadow-lg">{item.title}</p>
+                </motion.div>
+
+                {/* Slide counter */}
+                <div className="absolute top-4 right-5 text-xs font-semibold" style={{ color: 'rgba(212,175,55,0.7)' }}>
+                  {current + 1} / {filtered.length}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Progress bar */}
             <motion.div
-              className="relative max-w-4xl w-full mx-4"
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              onClick={e => e.stopPropagation()}
+              key={`${item.src}-bar`}
+              className="absolute bottom-0 left-0 h-[3px] z-20 rounded-b-2xl"
+              style={{ background: 'linear-gradient(90deg, #d4af37, #f4e5b0)' }}
+              initial={{ width: '0%' }}
+              animate={{ width: '100%' }}
+              transition={{ duration: 3.0, ease: 'linear' }}
+            />
+          </div>
+
+          {/* Right arrow */}
+          <motion.button
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => go(1)}
+            aria-label="Next"
+            className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold z-20 transition-all duration-200"
+            style={{
+              background: 'rgba(212,175,55,0.12)',
+              border: '1px solid rgba(212,175,55,0.35)',
+              color: '#d4af37',
+              boxShadow: '0 0 18px rgba(212,175,55,0.2)',
+            }}
+          >
+            ›
+          </motion.button>
+        </div>
+
+        {/* ── Thumbnail strip ── */}
+        <div className="mt-6 flex gap-3 justify-center overflow-x-auto pb-2 px-2" style={{ scrollbarWidth: 'none' }}>
+          {filtered.map((img, idx) => (
+            <motion.button
+              key={img.src}
+              onClick={() => goTo(idx)}
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex-shrink-0 rounded-lg overflow-hidden transition-all duration-300"
+              style={{
+                width: '72px',
+                height: '48px',
+                border: idx === current
+                  ? '2px solid #d4af37'
+                  : '2px solid rgba(255,255,255,0.08)',
+                boxShadow: idx === current ? '0 0 14px rgba(212,175,55,0.5)' : 'none',
+                opacity: idx === current ? 1 : 0.45,
+              }}
+              aria-label={img.title}
             >
-              <img
-                src={lightbox.src}
-                alt={lightbox.title}
-                className="w-full max-h-[80vh] object-contain rounded-xl"
-              />
-              <p className="text-center text-white mt-4 text-lg font-semibold">{lightbox.title}</p>
+              <img src={img.src} alt={img.title} className="w-full h-full object-cover" draggable={false} loading="lazy" decoding="async" />
+            </motion.button>
+          ))}
+        </div>
 
-              {/* Nav arrows */}
-              <button
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 text-white p-2 glass rounded-full"
-                onClick={prevImg}
-                aria-label="Previous"
-              >
-                ‹
-              </button>
-              <button
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 text-white p-2 glass rounded-full"
-                onClick={nextImg}
-                aria-label="Next"
-              >
-                ›
-              </button>
-
-              {/* Close */}
-              <button
-                className="absolute -top-10 right-0 text-white text-2xl"
-                onClick={closeLightbox}
-                aria-label="Close"
-              >
-                ✕
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* ── Dot indicators ── */}
+        <div className="flex justify-center gap-2 mt-5">
+          {filtered.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => goTo(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className="rounded-full transition-all duration-300"
+              style={{
+                width: idx === current ? '24px' : '8px',
+                height: '8px',
+                background: idx === current
+                  ? 'linear-gradient(90deg, #d4af37, #f4e5b0)'
+                  : 'rgba(255,255,255,0.2)',
+                boxShadow: idx === current ? '0 0 8px rgba(212,175,55,0.6)' : 'none',
+              }}
+            />
+          ))}
+        </div>
+      </div>
     </section>
   );
 };
