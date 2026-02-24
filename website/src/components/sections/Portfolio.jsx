@@ -147,6 +147,7 @@ export const Portfolio = () => {
             className="relative flex-1 overflow-hidden rounded-2xl"
             style={{
               aspectRatio: '16/9',
+              background: '#0a0a0a',
               boxShadow: '0 0 60px rgba(212,175,55,0.15), 0 0 120px rgba(0,0,0,0.8)',
               border: '1px solid rgba(212,175,55,0.18)',
             }}
@@ -161,10 +162,21 @@ export const Portfolio = () => {
                 exit="exit"
                 className="absolute inset-0"
               >
+                {/* Blurred background fill for letterbox areas */}
+                <img
+                  src={item.src}
+                  alt=""
+                  aria-hidden
+                  className="absolute inset-0 w-full h-full"
+                  style={{ objectFit: 'cover', filter: 'blur(22px) brightness(0.35)', transform: 'scale(1.1)' }}
+                  draggable={false}
+                />
+                {/* Main image — full visibility, no cropping */}
                 <img
                   src={item.src}
                   alt={item.title}
-                  className="w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full"
+                  style={{ objectFit: 'contain' }}
                   draggable={false}
                   decoding="async"
                   fetchPriority="high"
@@ -242,6 +254,7 @@ export const Portfolio = () => {
               style={{
                 width: '72px',
                 height: '48px',
+                background: '#0a0a0a',
                 border: idx === current
                   ? '2px solid #d4af37'
                   : '2px solid rgba(255,255,255,0.08)',
@@ -250,7 +263,7 @@ export const Portfolio = () => {
               }}
               aria-label={img.title}
             >
-              <img src={img.src} alt={img.title} className="w-full h-full object-cover" draggable={false} loading="lazy" decoding="async" />
+              <img src={img.src} alt={img.title} className="w-full h-full" style={{ objectFit: 'contain' }} draggable={false} loading="lazy" decoding="async" />
             </motion.button>
           ))}
         </div>
