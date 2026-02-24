@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const IMAGES = [
   { src: '/images/bmw car wrap.png', category: 'vehicle', title: 'BMW Car Wrap' },
   { src: '/images/bmw car wrap 2.png', category: 'vehicle', title: 'Car Wrap Premium' },
-  { src: '/images/nexon car wrap.png', category: 'vehicle', title: 'Nexon Wrap' },
+  { src: '/images/nexon_after.png', category: 'vehicle', title: 'Nexon Wrap' },
   { src: '/images/led board roopam.png', category: 'led', title: 'LED Signboard – Roopam' },
   { src: '/images/anjani niwas led1.png', category: 'led', title: 'LED Board – Anjani Niwas' },
   { src: '/images/3d wood carving.jpeg', category: 'wood', title: '3D Wood Carving' },

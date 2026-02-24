@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Car, Lightbulb, Hammer, Grid3x3, Droplets } from 'lucide-react';
+import { Car, Lightbulb, Hammer, Grid3x3, Droplets, Home, Hash, Layers } from 'lucide-react';
 
 const services = [
   {
@@ -42,6 +42,30 @@ const services = [
     description: 'Water transfer printing for unique patterns on any surface.',
     color: '#4ecdc4',
     image: '/images/hydrodip.jpg',
+  },
+  {
+    id: 'house-name-plates',
+    title: 'House Name Plates',
+    icon: Home,
+    description: 'Custom carved and engraved house name plates with elegant designs.',
+    color: '#a78bfa',
+    image: '/images/House name.jpeg',
+  },
+  {
+    id: 'number-plates',
+    title: 'Number Plates',
+    icon: Hash,
+    description: 'Premium custom number plates with precision finishing and durability.',
+    color: '#f59e0b',
+    image: '/images/number plate.jpeg',
+  },
+  {
+    id: 'stainless-steel-plates',
+    title: 'Stainless Steel Plates',
+    icon: Layers,
+    description: 'High-quality stainless steel plates crafted with precision for any application.',
+    color: '#94a3b8',
+    image: '/images/stainless steel plate..tentaive.jpeg',
   },
 ];
 

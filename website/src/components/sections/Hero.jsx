@@ -78,7 +78,7 @@ export const Hero = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden glass-gold p-3 rounded-lg hover:bg-accent-gold/20 transition-colors duration-300"
+          className={`md:hidden glass-gold p-3 rounded-lg hover:bg-accent-gold/20 transition-colors duration-300`}
           aria-label="Toggle menu"
         >
           {isMenuOpen ? (
@@ -91,7 +91,7 @@ export const Hero = () => {
         {/* Mobile Menu Dropdown */}
         {isMenuOpen && (
           <motion.div
-            className="md:hidden absolute top-full right-0 mt-2 glass-dark rounded-lg overflow-hidden min-w-[200px]"
+            className="md:hidden absolute top-full right-0 mt-2 bg-bg-secondary/95 backdrop-blur-md border border-accent-gold/20 rounded-lg overflow-hidden min-w-[200px]"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
