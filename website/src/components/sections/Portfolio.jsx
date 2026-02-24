@@ -123,30 +123,12 @@ export const Portfolio = () => {
         </div>
 
         {/* ── Stage / Slider ── */}
-        <div className="relative flex items-center gap-4">
-
-          {/* Left arrow */}
-          <motion.button
-            whileHover={{ scale: 1.12 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => go(-1)}
-            aria-label="Previous"
-            className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold z-20 transition-all duration-200"
-            style={{
-              background: 'rgba(212,175,55,0.12)',
-              border: '1px solid rgba(212,175,55,0.35)',
-              color: '#d4af37',
-              boxShadow: '0 0 18px rgba(212,175,55,0.2)',
-            }}
-          >
-            ‹
-          </motion.button>
+        <div className="relative">
 
           {/* Slide window */}
           <div
-            className="relative flex-1 overflow-hidden rounded-2xl"
+            className="relative w-full overflow-hidden rounded-2xl aspect-[4/3] md:aspect-video"
             style={{
-              aspectRatio: '16/9',
               background: '#0a0a0a',
               boxShadow: '0 0 60px rgba(212,175,55,0.15), 0 0 120px rgba(0,0,0,0.8)',
               border: '1px solid rgba(212,175,55,0.18)',
@@ -222,24 +204,43 @@ export const Portfolio = () => {
               animate={{ width: '100%' }}
               transition={{ duration: 3.0, ease: 'linear' }}
             />
-          </div>
 
-          {/* Right arrow */}
-          <motion.button
-            whileHover={{ scale: 1.12 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => go(1)}
-            aria-label="Next"
-            className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold z-20 transition-all duration-200"
-            style={{
-              background: 'rgba(212,175,55,0.12)',
-              border: '1px solid rgba(212,175,55,0.35)',
-              color: '#d4af37',
-              boxShadow: '0 0 18px rgba(212,175,55,0.2)',
-            }}
-          >
-            ›
-          </motion.button>
+            {/* Left arrow — overlaid */}
+            <motion.button
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => go(-1)}
+              aria-label="Previous"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-2xl font-bold z-30 transition-all duration-200"
+              style={{
+                background: 'rgba(0,0,0,0.55)',
+                border: '1px solid rgba(212,175,55,0.45)',
+                color: '#d4af37',
+                backdropFilter: 'blur(8px)',
+                boxShadow: '0 0 18px rgba(212,175,55,0.2)',
+              }}
+            >
+              ‹
+            </motion.button>
+
+            {/* Right arrow — overlaid */}
+            <motion.button
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => go(1)}
+              aria-label="Next"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-2xl font-bold z-30 transition-all duration-200"
+              style={{
+                background: 'rgba(0,0,0,0.55)',
+                border: '1px solid rgba(212,175,55,0.45)',
+                color: '#d4af37',
+                backdropFilter: 'blur(8px)',
+                boxShadow: '0 0 18px rgba(212,175,55,0.2)',
+              }}
+            >
+              ›
+            </motion.button>
+          </div>
         </div>
 
         {/* ── Thumbnail strip ── */}
