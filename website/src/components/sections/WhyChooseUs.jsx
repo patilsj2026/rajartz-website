@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const STATS = [
-  { value: 10, suffix: '+', label: 'Years of Excellence' },
+  { value: 15, suffix: '+', label: 'Years of Excellence' },
   { value: 500, suffix: '+', label: 'Projects Completed' },
   { value: 300, suffix: '+', label: 'Happy Clients' },
   { value: 100, suffix: '%', label: 'Quality Guaranteed' },

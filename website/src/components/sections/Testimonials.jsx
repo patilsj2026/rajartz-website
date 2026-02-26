@@ -5,14 +5,14 @@ import { Skeleton } from '../ui/Skeleton';
 const TESTIMONIALS = [
   {
     name: 'Sagar Jain',
-    business: 'Car Enthusiast',
+    business: 'Businessman',
     rating: 5,
     text: 'Absolutely stunning wrap on my BMW! The quality of work and attention to detail is unmatched. RAJ ARTZ truly delivers excellence.',
     category: 'Vehicle Wrap',
   },
   {
     name: 'Kapil Kabra',
-    business: 'Boutique Owner',
+    business: 'Businessman',
     rating: 5,
     text: 'Our LED signboard looks amazing! Customers always compliment it. The team was professional and delivered exactly what we envisioned.',
     category: 'LED Signboard',
@@ -26,7 +26,7 @@ const TESTIMONIALS = [
   },
   {
     name: 'Abhishek tapadiya',
-    business: 'Interior Designer',
+    business: 'Businessman',
     rating: 5,
     text: 'Used their jali cutting service for a client project. The precision and finish quality exceeded expectations. Will definitely use again.',
     category: 'Jali Cutting',

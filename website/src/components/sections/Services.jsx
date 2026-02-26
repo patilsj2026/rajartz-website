@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Car, Lightbulb, Hammer, Grid3x3, Droplets, Home, Hash, Layers } from 'lucide-react';
+import { Car, Lightbulb, Hammer, Grid3x3, Droplets, Home, Hash, Layers, Waves, Sparkles, Tag, Shield } from 'lucide-react';
 
 const services = [
   {
@@ -66,6 +66,46 @@ const services = [
     description: 'High-quality stainless steel plates crafted with precision for any application.',
     color: '#94a3b8',
     image: '/images/stainless steel plate..tentaive.webp',
+  },
+  {
+    id: 'epoxy-resin',
+    title: 'Epoxy Resin Art',
+    icon: Waves,
+    description: 'Stunning epoxy resin creations — tables, décor, and custom art pieces with a glass-like finish.',
+    color: '#4ade80',
+    image: '/images/epoxyResin01.webp',
+  },
+  {
+    id: 'vinyl-foam-board',
+    title: 'Vinyl Foam Board',
+    icon: Layers,
+    description: 'Durable, lightweight vinyl foam boards for signage, displays, and promotional materials.',
+    color: '#60a5fa',
+    image: '/images/VinylFoamBoard01.webp',
+  },
+  {
+    id: 'car-wash',
+    title: 'Car Wash & Detailing',
+    icon: Sparkles,
+    description: 'Professional car wash and detailing services to keep your vehicle spotless and showroom-ready.',
+    color: '#38bdf8',
+    image: '/images/CarWash01.webp',
+  },
+  {
+    id: 'name-plate',
+    title: 'Custom Name Plates',
+    icon: Tag,
+    description: 'Elegant custom name plates for homes, offices, and businesses — crafted in metal, acrylic, and wood.',
+    color: '#e879f9',
+    image: '/images/House name.webp',
+  },
+  {
+    id: 'ppf',
+    title: 'PPF (Paint Protection Film)',
+    icon: Shield,
+    description: 'Invisible armour for your car — PPF shields your paint from scratches, chips, and UV damage.',
+    color: '#fb923c',
+    image: '/images/bmw car wrap 2.webp',
   },
 ];
 

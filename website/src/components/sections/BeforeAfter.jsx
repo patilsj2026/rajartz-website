@@ -14,6 +14,16 @@ const PAIRS = [
     title: 'Nexon Wrap',
     category: 'Vehicle Wrap',
   },
+  {
+    combined: '/images/bmwBeforeAfterCombined.webp',
+    title: 'BMW Transformation',
+    category: 'Vehicle Wrap',
+  },
+  {
+    combined: '/images/audiBeforeAfterCombinedjpeg.webp',
+    title: 'Audi Transformation',
+    category: 'Vehicle Wrap',
+  },
 ];
 
 const PairCard = ({ pair, index }) => (
@@ -28,8 +38,37 @@ const PairCard = ({ pair, index }) => (
       background: 'rgba(255,255,255,0.02)',
     }}
   >
-    {/* Image row */}
-    <div className="grid grid-cols-2 relative">
+    {pair.combined ? (
+      /* Combined before+after single image */
+      <div>
+        <div
+          style={{ background: '#0a0a0a' }}
+        >
+          <img
+            src={pair.combined}
+            alt={pair.title}
+            className="w-full h-auto object-contain md:object-cover md:h-80"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="py-2 flex justify-center" style={{ borderTop: '1px solid rgba(212,175,55,0.12)' }}>
+          <span
+            className="text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full"
+            style={{
+              background: 'rgba(212,175,55,0.2)',
+              border: '1px solid rgba(212,175,55,0.55)',
+              color: '#d4af37',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Before &amp; After
+          </span>
+        </div>
+      </div>
+    ) : (
+      /* Split before / after layout */
+      <div className="grid grid-cols-2 relative">
       {/* Before */}
       <div className="relative">
         <img
@@ -93,6 +132,7 @@ const PairCard = ({ pair, index }) => (
         </span>
       </div>
     </div>
+    )}
 
     {/* Footer */}
     <div className="py-4 text-center" style={{ borderTop: '1px solid rgba(212,175,55,0.12)' }}>

@@ -32,24 +32,7 @@ export const Hero = () => {
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/30 via-transparent to-bg-primary" />
 
-      {/* Logo - Top Left */}
-      <motion.div
-        className="absolute top-2 left-2 md:top-3 md:left-3 z-20"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <motion.img
-          src={logoImage}
-          alt="Raj Artz Logo"
-          className="h-16 md:h-20 lg:h-24 w-auto object-contain cursor-pointer hover:scale-105 transition-transform duration-300"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          whileHover={{ scale: 1.05 }}
-          style={{
-            filter: 'drop-shadow(0 0 20px rgba(212, 175, 55, 0.5))',
-          }}
-        />
-      </motion.div>
+      
 
       {/* Top Navigation Menu */}
       <motion.div
@@ -116,9 +99,11 @@ export const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut' }}
         >
-          <h1 className="text-6xl sm:text-8xl md:text-9xl font-heading font-black mb-4 tracking-wider">
-            <span className="gold-text">RAJ ARTZ</span>
-          </h1>
+          <img
+            src="/images/rajArtzLogo.png"
+            alt="Raj Artz"
+            className="mx-auto mb-4 h-52 sm:h-64 md:h-80 w-auto object-contain"
+          />
         </motion.div>
 
         {/* Subheading */}
@@ -138,7 +123,7 @@ export const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
-          {['10+ Years Experience', '500+ Projects', '5-Star Rated'].map((badge) => (
+          {['15+ Years Experience', '500+ Projects', '5-Star Rated'].map((badge) => (
             <span
               key={badge}
               className="px-4 py-1.5 text-sm font-semibold rounded-full glass-gold text-accent-gold"

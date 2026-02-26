@@ -15,6 +15,25 @@ const IMAGES = [
   { src: '/images/hydrodip2.webp', category: 'hydro', title: 'Hydro Dipping 2' },
   { src: '/images/number plate.webp', category: 'vehicle', title: 'Custom Number Plate' },
   { src: '/images/stainless steel plate..tentaive.webp', category: 'jali', title: 'Stainless Steel Plate' },
+  { src: '/images/epoxyResin01.webp', category: 'epoxy', title: 'Epoxy Resin Art 1' },
+  { src: '/images/epoxyResin02.webp', category: 'epoxy', title: 'Epoxy Resin Art 2' },
+  { src: '/images/epoxyResin03.webp', category: 'epoxy', title: 'Epoxy Resin Art 3' },
+  { src: '/images/epoxyResin04.webp', category: 'epoxy', title: 'Epoxy Resin Art 4' },
+  { src: '/images/epoxyResin05.webp', category: 'epoxy', title: 'Epoxy Resin Art 5' },
+  { src: '/images/VinylFoamBoard01.webp', category: 'vinyl', title: 'Vinyl Foam Board 1' },
+  { src: '/images/VinylFoamBoard02.webp', category: 'vinyl', title: 'Vinyl Foam Board 2' },
+  { src: '/images/VinylFoamBoard03.webp', category: 'vinyl', title: 'Vinyl Foam Board 3' },
+  { src: '/images/VinylFoamBoard04.webp', category: 'vinyl', title: 'Vinyl Foam Board 4' },
+  { src: '/images/VinylFoamBoard05.webp', category: 'vinyl', title: 'Vinyl Foam Board 5' },
+  { src: '/images/VinylFoamBoard06.webp', category: 'vinyl', title: 'Vinyl Foam Board 6' },
+  { src: '/images/VinylFoamBoard07.webp', category: 'vinyl', title: 'Vinyl Foam Board 7' },
+  { src: '/images/VinylFoamBoard08.webp', category: 'vinyl', title: 'Vinyl Foam Board 8' },
+  { src: '/images/VinylFoamBoard09.webp', category: 'vinyl', title: 'Vinyl Foam Board 9' },
+  { src: '/images/VinylFoamBoard10.webp', category: 'vinyl', title: 'Vinyl Foam Board 10' },
+  { src: '/images/VinylFoamBoard11.webp', category: 'vinyl', title: 'Vinyl Foam Board 11' },
+  { src: '/images/VinylFoamBoard12.webp', category: 'vinyl', title: 'Vinyl Foam Board 12' },
+  { src: '/images/CarWash01.webp', category: 'carwash', title: 'Car Wash & Detailing 1' },
+  { src: '/images/carWash02.webp', category: 'carwash', title: 'Car Wash & Detailing 2' },
 ];
 
 const FILTERS = [
@@ -24,6 +43,9 @@ const FILTERS = [
   { key: 'wood', label: 'Wood Carving' },
   { key: 'jali', label: 'Jali Cutting' },
   { key: 'hydro', label: 'Hydro Dipping' },
+  { key: 'epoxy', label: 'Epoxy Resin' },
+  { key: 'vinyl', label: 'Vinyl Foam Board' },
+  { key: 'carwash', label: 'Car Wash' },
 ];
 
 /* ─── Main component ─────────────────────────────────────────── */
