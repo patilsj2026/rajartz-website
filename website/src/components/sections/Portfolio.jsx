@@ -15,6 +15,12 @@ const IMAGES = [
   { src: '/images/hydrodip2.webp', category: 'hydro', title: 'Hydro Dipping 2' },
   { src: '/images/number plate.webp', category: 'vehicle', title: 'Custom Number Plate' },
   { src: '/images/stainless steel plate..tentaive.webp', category: 'jali', title: 'Stainless Steel Plate' },
+  { src: '/images/House name.webp', category: 'nameplate', title: 'House Name Plate' },
+  { src: '/images/number plate.webp', category: 'nameplate', title: 'Custom Number Plate' },
+  { src: '/images/stainless steel plate..tentaive.webp', category: 'nameplate', title: 'Stainless Steel Name Plate' },
+  { src: '/images/bmw car wrap.webp', category: 'ppf', title: 'PPF – BMW' },
+  { src: '/images/bmw car wrap 2.webp', category: 'ppf', title: 'PPF – Paint Protection' },
+  { src: '/images/nexon_after.webp', category: 'ppf', title: 'PPF – Nexon' },
   { src: '/images/epoxyResin01.webp', category: 'epoxy', title: 'Epoxy Resin Art 1' },
   { src: '/images/epoxyResin02.webp', category: 'epoxy', title: 'Epoxy Resin Art 2' },
   { src: '/images/epoxyResin03.webp', category: 'epoxy', title: 'Epoxy Resin Art 3' },
@@ -46,6 +52,8 @@ const FILTERS = [
   { key: 'epoxy', label: 'Epoxy Resin' },
   { key: 'vinyl', label: 'Vinyl Foam Board' },
   { key: 'carwash', label: 'Car Wash' },
+  { key: 'nameplate', label: 'Name Plates' },
+  { key: 'ppf', label: 'PPF' },
 ];
 
 /* ─── Main component ─────────────────────────────────────────── */
