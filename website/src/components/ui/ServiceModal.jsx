@@ -6,6 +6,17 @@ export const ServiceModal = ({ service, onClose }) => {
   const images = service.images?.length ? service.images : [service.image];
   const [activeIndex, setActiveIndex] = useState(0);
 
+  /* Preload the adjacent images so navigation feels instant */
+  useEffect(() => {
+    [-1, 1].forEach(offset => {
+      const src = images[(activeIndex + offset + images.length) % images.length];
+      if (src) {
+        const img = new Image();
+        img.src = src;
+      }
+    });
+  }, [activeIndex, images]);
+
   const handleWhatsAppQuote = () => {
     const message = `Hello Raj Artz! I am interested in your ${service.title} service. Can you share more details?`;
     const url = `https://wa.me/918928777727?text=${encodeURIComponent(message)}`;
@@ -167,7 +178,7 @@ export const ServiceModal = ({ service, onClose }) => {
                   }}
                   aria-label={`View image ${i + 1}`}
                 >
-                  <img src={img} alt={`thumb ${i + 1}`} className="w-full h-full object-cover" draggable={false} />
+                  <img src={img} alt={`thumb ${i + 1}`} className="w-full h-full object-cover" draggable={false} loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
