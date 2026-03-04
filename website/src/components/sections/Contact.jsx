@@ -73,7 +73,7 @@ export const Contact = () => {
               </a>
 
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Shop+47+48+49+50+jay+tower+Ahilyabai+Holkar+Chowk+karnapara+Road+Chhatrapati+Sambhaji+Nagar+Aurangabad+431005"
+                href="https://www.google.com/maps/place/19%C2%B052'04.5%22N+75%C2%B019'05.9%22E/@19.8679046,75.3157154,17z/data=!3m1!4b1!4m4!3m3!8m2!3d19.8679046!4d75.3182903?hl=en&entry=ttu&g_ep=EgoyMDI2MDMwMS4xIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 glass rounded-xl hover:border-accent-gold transition-all duration-300 group"
@@ -85,7 +85,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <p className="text-text-muted text-xs">Location</p>
-                  <p className="text-white font-semibold group-hover:text-accent-gold transition-colors">Jay Tower, Aurangabad</p>
+                  <p className="text-white font-semibold group-hover:text-accent-gold transition-colors">Shop no 47,48,49,50 Jay Tower Ahilyabai Holkar Chowk Padampura Road Chhatrapati Sambhaji (AURANGABAD)</p>
                 </div>
               </a>
 

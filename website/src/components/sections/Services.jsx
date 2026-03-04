@@ -1,6 +1,7 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Car, Lightbulb, Hammer, Grid3x3, Droplets, Home, Hash, Layers, Waves, Sparkles, Tag, Shield } from 'lucide-react';
+import { ServiceModal } from '../ui/ServiceModal';
 
 const services = [
   {
@@ -10,6 +11,12 @@ const services = [
     description: 'Transform your vehicle with premium wraps — matte, gloss, chrome finishes.',
     color: '#d4af37',
     image: '/images/bmw car wrap.webp',
+    images: [
+      '/images/bmw car wrap.webp',
+      '/images/bmw car wrap 2.webp',
+      '/images/bmwBeforeAfterCombined.webp',
+      '/images/audiBeforeAfterCombinedjpeg.webp',
+    ],
   },
   {
     id: 'led-boards',
@@ -18,6 +25,10 @@ const services = [
     description: 'Eye-catching illuminated signs with custom designs and neon effects.',
     color: '#00ffff',
     image: '/images/led board roopam.webp',
+    images: [
+      '/images/led board roopam.webp',
+      '/images/anjani niwas led1.webp',
+    ],
   },
   {
     id: 'wood-carving',
@@ -26,6 +37,9 @@ const services = [
     description: 'Intricate 3D carvings with precision CNC and handcrafted details.',
     color: '#cd853f',
     image: '/images/3d wood carving.webp',
+    images: [
+      '/images/3d wood carving.webp',
+    ],
   },
   {
     id: 'jali-cutting',
@@ -34,6 +48,10 @@ const services = [
     description: 'Laser-cut decorative patterns for walls, partitions, and facades.',
     color: '#ff6b6b',
     image: '/images/jali cutting.webp',
+    images: [
+      '/images/jali cutting.webp',
+      '/images/jali cutting 2.webp',
+    ],
   },
   {
     id: 'hydro-dipping',
@@ -42,6 +60,10 @@ const services = [
     description: 'Water transfer printing for unique patterns on any surface.',
     color: '#4ecdc4',
     image: '/images/hydrodip.webp',
+    images: [
+      '/images/hydrodip.webp',
+      '/images/hydrodip2.webp',
+    ],
   },
   {
     id: 'house-name-plates',
@@ -50,6 +72,9 @@ const services = [
     description: 'Custom carved and engraved house name plates with elegant designs.',
     color: '#a78bfa',
     image: '/images/House name.webp',
+    images: [
+      '/images/House name.webp',
+    ],
   },
   {
     id: 'number-plates',
@@ -58,6 +83,9 @@ const services = [
     description: 'Premium custom number plates with precision finishing and durability.',
     color: '#f59e0b',
     image: '/images/number plate.webp',
+    images: [
+      '/images/number plate.webp',
+    ],
   },
   {
     id: 'stainless-steel-plates',
@@ -66,6 +94,9 @@ const services = [
     description: 'High-quality stainless steel plates crafted with precision for any application.',
     color: '#94a3b8',
     image: '/images/stainless steel plate..tentaive.webp',
+    images: [
+      '/images/stainless steel plate..tentaive.webp',
+    ],
   },
   {
     id: 'epoxy-resin',
@@ -74,6 +105,13 @@ const services = [
     description: 'Stunning epoxy resin creations — tables, décor, and custom art pieces with a glass-like finish.',
     color: '#4ade80',
     image: '/images/epoxyResin01.webp',
+    images: [
+      '/images/epoxyResin01.webp',
+      '/images/epoxyResin02.webp',
+      '/images/epoxyResin03.webp',
+      '/images/epoxyResin04.webp',
+      '/images/epoxyResin05.webp',
+    ],
   },
   {
     id: 'vinyl-foam-board',
@@ -82,6 +120,20 @@ const services = [
     description: 'Durable, lightweight vinyl foam boards for signage, displays, and promotional materials.',
     color: '#60a5fa',
     image: '/images/VinylFoamBoard01.webp',
+    images: [
+      '/images/VinylFoamBoard01.webp',
+      '/images/VinylFoamBoard02.webp',
+      '/images/VinylFoamBoard03.webp',
+      '/images/VinylFoamBoard04.webp',
+      '/images/VinylFoamBoard05.webp',
+      '/images/VinylFoamBoard06.webp',
+      '/images/VinylFoamBoard07.webp',
+      '/images/VinylFoamBoard08.webp',
+      '/images/VinylFoamBoard09.webp',
+      '/images/VinylFoamBoard10.webp',
+      '/images/VinylFoamBoard11.webp',
+      '/images/VinylFoamBoard12.webp',
+    ],
   },
   {
     id: 'car-wash',
@@ -90,6 +142,10 @@ const services = [
     description: 'Professional car wash and detailing services to keep your vehicle spotless and showroom-ready.',
     color: '#38bdf8',
     image: '/images/CarWash01.webp',
+    images: [
+      '/images/CarWash01.webp',
+      '/images/carWash02.webp',
+    ],
   },
   {
     id: 'name-plate',
@@ -98,6 +154,9 @@ const services = [
     description: 'Elegant custom name plates for homes, offices, and businesses — crafted in metal, acrylic, and wood.',
     color: '#e879f9',
     image: '/images/House name.webp',
+    images: [
+      '/images/House name.webp',
+    ],
   },
   {
     id: 'ppf',
@@ -106,10 +165,15 @@ const services = [
     description: 'Invisible armour for your car — PPF shields your paint from scratches, chips, and UV damage.',
     color: '#fb923c',
     image: '/images/bmw car wrap 2.webp',
+    images: [
+      '/images/bmw car wrap 2.webp',
+      '/images/bmw car wrap.webp',
+    ],
   },
 ];
 
-const ServiceCard = ({ service, index }) => {
+const ServiceCard = ({ service, index, onClick }) => {
+  const photoCount = service.images?.length ?? 1;
   return (
     <motion.div
       className="relative group overflow-hidden rounded-2xl cursor-pointer"
@@ -118,6 +182,7 @@ const ServiceCard = ({ service, index }) => {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       style={{ border: `1px solid rgba(255,255,255,0.08)` }}
+      onClick={onClick}
     >
       {/* Image */}
       <div className="relative h-56 overflow-hidden">
@@ -127,10 +192,18 @@ const ServiceCard = ({ service, index }) => {
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
         />
+        {/* Hover overlay — "View Gallery" */}
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
-          style={{ background: `linear-gradient(to top, ${service.color}30, transparent)` }}
-        />
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: `rgba(0,0,0,0.55)` }}
+        >
+          <span className="text-white text-sm font-semibold tracking-wide">View Gallery</span>
+          {photoCount > 1 && (
+            <span className="text-xs px-3 py-1 rounded-full" style={{ background: 'rgba(212,175,55,0.25)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.4)' }}>
+              {photoCount} photos
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Content */}
@@ -170,6 +243,7 @@ const ServiceCard = ({ service, index }) => {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-200"
           style={{ color: service.color }}
+          onClick={(e) => e.stopPropagation()}
         >
           Get Quote →
         </a>
@@ -179,6 +253,8 @@ const ServiceCard = ({ service, index }) => {
 };
 
 export const Services = () => {
+  const [selectedService, setSelectedService] = useState(null);
+
   return (
     <section id="services" className="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
       <motion.div
@@ -195,9 +271,23 @@ export const Services = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((service, index) => (
-          <ServiceCard key={service.id} service={service} index={index} />
+          <ServiceCard
+            key={service.id}
+            service={service}
+            index={index}
+            onClick={() => setSelectedService(service)}
+          />
         ))}
       </div>
+
+      <AnimatePresence>
+        {selectedService && (
+          <ServiceModal
+            service={selectedService}
+            onClose={() => setSelectedService(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
